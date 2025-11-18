@@ -1,0 +1,190 @@
+﻿<Window x:Class="KJC_ProFitManager.Vistas.VtaMenuPrincipal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="KJC ProFit Manager - Menú Principal" 
+        Height="700" Width="1000"
+        MinHeight="600" MinWidth="800"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- Definición de Estilos Globales para la Ventana -->
+    <Window.Resources>
+
+        <!-- 🎯 FIX: El efecto de sombra debe definirse PRIMERO para que el estilo de botón lo pueda usar. -->
+        <!-- Efecto de Sombra Ligera (inspiración neón) -->
+        <DropShadowEffect x:Key="ButtonShadow" 
+                          Color="#FF9900" 
+                          ShadowDepth="0" 
+                          Direction="0" 
+                          BlurRadius="10" 
+                          Opacity="0.8"/>
+
+        <!-- Estilo Base para el Botón del Menú (Ahora puede encontrar ButtonShadow) -->
+        <Style x:Key="MenuButton" TargetType="Button">
+            <Setter Property="Background" Value="#1a1a1a"/>
+            <!-- Fondo Oscuro -->
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="12" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="#FF9900" 
+                                BorderThickness="2" 
+                                Effect="{StaticResource ButtonShadow}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#333333"/>
+                                <Setter Property="Foreground" Value="#FFD700"/>
+                                <!-- Efecto neón/dorado al pasar el ratón -->
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#000000"/>
+                                <Setter Property="BorderThickness" Value="3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Background="#0d0d0d">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Encabezado -->
+            <RowDefinition Height="*"/>
+            <!-- Contenido Principal -->
+        </Grid.RowDefinitions>
+
+        <!-- ENCABEZADO SUPERIOR (Información del Usuario y Logo) -->
+        <!-- Corregido: Eliminado Padding del Grid y ajustado con Margin en los elementos -->
+        <Grid Grid.Row="0" Background="#1a1a1a" Margin="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 1. Logo/Nombre del Gimnasio -->
+            <TextBlock Grid.Column="0" 
+                       Text="KJC ProFit" 
+                       FontSize="36" 
+                       FontWeight="ExtraBold" 
+                       Foreground="#FF9900" 
+                       VerticalAlignment="Center"
+                       Margin="20,15,30,15"/>
+            <!-- Relleno de encabezado -->
+
+            <!-- 2. Información del Usuario -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,15,0,15">
+                <TextBlock Text="Bienvenido, " 
+                           Foreground="White" 
+                           FontSize="18" 
+                           VerticalAlignment="Center"/>
+                <TextBlock x:Name="lblNombreUsuario" 
+                           Text="[Nombre de Usuario]" 
+                           Foreground="#FFD700" 
+                           FontSize="18" 
+                           FontWeight="Bold" 
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,0"/>
+                <TextBlock Text="(" 
+                           Foreground="White" 
+                           FontSize="18" 
+                           VerticalAlignment="Center"/>
+                <TextBlock x:Name="lblRolUsuario" 
+                           Text="[Rol]" 
+                           Foreground="#007ACC" 
+                           FontSize="18" 
+                           FontWeight="Bold" 
+                           VerticalAlignment="Center"/>
+                <TextBlock Text=")" 
+                           Foreground="White" 
+                           FontSize="18" 
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- 3. Botón de Cerrar Sesión -->
+            <Button Grid.Column="2" 
+                    x:Name="BtnCerrarSesion"
+                    Content="CERRAR SESIÓN"
+                    Click="BtnCerrarSesion_Click"
+                    Foreground="Red"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Margin="20,15,20,15"
+                    VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- CONTENIDO PRINCIPAL (Dashboard de Botones) -->
+        <StackPanel Grid.Row="1" 
+                    VerticalAlignment="Center" 
+                    HorizontalAlignment="Center" 
+                    Margin="0,40,0,0">
+
+            <TextBlock Text="Panel de Control del Gimnasio" 
+                       Foreground="White" 
+                       FontSize="30" 
+                       FontWeight="Light" 
+                       Margin="0,0,0,30" 
+                       HorizontalAlignment="Center"/>
+
+            <!-- Grid para organizar los botones en dos columnas -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Fila 1 -->
+                <Button Grid.Row="0" Grid.Column="0" 
+                        Content="🏢 GESTIONAR SUCURSALES" 
+                        x:Name="BtnSucursales" 
+                        Click="BtnSucursales_Click"
+                        Style="{StaticResource MenuButton}" 
+                        Width="350" Height="100"/>
+
+                <Button Grid.Row="0" Grid.Column="1" 
+                        Content="💪 PLANES DE MEMBRESÍA" 
+                        x:Name="BtnPlanes" 
+                        Click="BtnPlanes_Click"
+                        Style="{StaticResource MenuButton}" 
+                        Width="350" Height="100"/>
+
+                <!-- Fila 2 -->
+                <Button Grid.Row="1" Grid.Column="0" 
+                        Content="👨‍💼 GESTIONAR EMPLEADOS" 
+                        x:Name="BtnEmpleados" 
+                        Click="BtnEmpleados_Click"
+                        Style="{StaticResource MenuButton}" 
+                        Width="350" Height="100"/>
+
+                <Button Grid.Row="1" Grid.Column="1" 
+                        Content="📈 VER GRÁFICOS Y REPORTES" 
+                        x:Name="BtnGraficos" 
+                        Click="BtnGraficos_Click"
+                        Style="{StaticResource MenuButton}" 
+                        Width="350" Height="100"/>
+
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Window>

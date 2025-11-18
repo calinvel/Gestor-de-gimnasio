@@ -1,0 +1,136 @@
+﻿<Window x:Class="KJC_ProFitManager.Vistas.VtaGestionEmpleados"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:KJC_ProFitManager.Vistas"
+        mc:Ignorable="d"
+        Title="Gestión de Empleados" Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F0F0F0">
+
+    <Window.Resources>
+        <!-- Estilo para celdas que resaltan la disponibilidad -->
+        <Style x:Key="DisponibilidadCellStyle" TargetType="DataGridCell">
+            <Setter Property="TextBlock.TextAlignment" Value="Center"/>
+            <Style.Triggers>
+                <!-- Color verde para 'En Turno' (Disponibilidad = True) -->
+                <DataTrigger Binding="{Binding Disponibilidad}" Value="True">
+                    <Setter Property="Foreground" Value="DarkGreen"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </DataTrigger>
+                <!-- Color rojo para 'Libre' (Disponibilidad = False) -->
+                <DataTrigger Binding="{Binding Disponibilidad}" Value="False">
+                    <Setter Property="Foreground" Value="DarkRed"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo para el encabezado del DataGrid -->
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#007ACC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <!-- Estilo para el botón de acción (Gerente) -->
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FF9900"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Título -->
+            <RowDefinition Height="*"/>
+            <!-- Contenido (Tabla) -->
+            <RowDefinition Height="Auto"/>
+            <!-- Botones de acción -->
+        </Grid.RowDefinitions>
+
+        <!-- TÍTULO -->
+        <TextBlock Grid.Row="0" 
+                   Text="Panel de Gestión de Empleados" 
+                   FontSize="30" 
+                   FontWeight="Bold" 
+                   Foreground="#007ACC" 
+                   HorizontalAlignment="Center"
+                   Margin="20"/>
+
+        <!-- DATA GRID (TABLA) -->
+        <DataGrid x:Name="dgEmpleados" 
+                  Grid.Row="1" 
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  ItemsSource="{Binding}"
+                  Margin="20,0,20,10"
+                  RowBackground="#FFFFFF"
+                  AlternatingRowBackground="#F5F5F5"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#DDDDDD">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding IdEmpleado}" Width="Auto" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Nombre Completo" Binding="{Binding NombreCompleto}" Width="2*"/>
+                <DataGridTextColumn Header="Correo" Binding="{Binding Correo}" Width="2*"/>
+                <DataGridTextColumn Header="Cargo" Binding="{Binding Cargo}" Width="*"/>
+                <DataGridTextColumn Header="Sucursal" Binding="{Binding Sucursal}" Width="1.5*"/>
+                <DataGridTextColumn Header="Contratación" Binding="{Binding FechaContratacion, StringFormat=\{0:dd/MM/yyyy\}}" Width="1.5*"/>
+                <DataGridTextColumn Header="Estado" Binding="{Binding EstadoTexto}" Width="*"/>
+
+                <!-- Columna para la disponibilidad con estilo condicional -->
+                <DataGridTextColumn Header="Disponibilidad" 
+                                    Binding="{Binding DisponibilidadTexto}" 
+                                    Width="1.5*"
+                                    CellStyle="{StaticResource DisponibilidadCellStyle}"/>
+
+                <!-- Columna de Acción (Botones) -->
+                <DataGridTemplateColumn Header="Acciones" Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="5">
+                                <!-- 🎯 BOTÓN EDITAR -->
+                                <Button Content="Editar" 
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Click="BtnEditarEmpleado_Click"/>
+
+                                <!-- 🎯 BOTÓN CAMBIAR ESTADO -->
+                                <Button Content="Cambiar Estado" 
+                                        Style="{StaticResource ActionButtonStyle}" 
+                                        Background="Firebrick"
+                                        Click="BtnCambiarEstado_Click"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- BOTONES DE ACCIÓN DEL GERENTE -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="20">
+            <!-- 🎯 BOTÓN AGREGAR NUEVO -->
+            <Button Content="➕ Registrar Nuevo Empleado" 
+                    Style="{StaticResource ActionButtonStyle}" 
+                    Background="#007ACC" 
+                    Margin="0,0,20,0"
+                    Click="BtnRegistrarNuevoEmpleado_Click"/>
+
+            <!-- 🎯 BOTÓN REFRESCAR -->
+            <Button Content="🔄 Refrescar Lista" 
+                    Style="{StaticResource ActionButtonStyle}" 
+                    Background="#4CAF50"
+                    Click="BtnRefrescarLista_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

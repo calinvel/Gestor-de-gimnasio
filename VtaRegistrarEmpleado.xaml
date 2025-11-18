@@ -1,0 +1,110 @@
+﻿<Window x:Class="KJC_ProFitManager.Vistas.VtaRegistrarEmpleado"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Registrar/Editar Empleado" Height="550" Width="450"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <!-- Estilo para la etiquetas de formulario -->
+        <Style TargetType="TextBlock" x:Key="LabelStyle">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Margin" Value="0,10,0,5"/>
+        </Style>
+
+        <!-- Estilo base para controles de entrada -->
+        <Style TargetType="Control">
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <!-- Estilo para el botón principal -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#007ACC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="0,20,0,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="8" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#005C99"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#004A7F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30">
+            <!-- Título se establece en el Code-Behind (Registrar o Editar) -->
+            <TextBlock x:Name="lblTitulo"
+                       Text="Detalles del Empleado" 
+                       FontSize="26" 
+                       FontWeight="ExtraBold" 
+                       Foreground="#FF9900" 
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <!-- Nombre Completo -->
+            <TextBlock Text="Nombre Completo:" Style="{StaticResource LabelStyle}"/>
+            <TextBox x:Name="txtNombre"/>
+
+            <!-- Correo -->
+            <TextBlock Text="Correo Electrónico:" Style="{StaticResource LabelStyle}"/>
+            <TextBox x:Name="txtCorreo"/>
+
+            <!-- Teléfono -->
+            <TextBlock Text="Teléfono:" Style="{StaticResource LabelStyle}"/>
+            <TextBox x:Name="txtTelefono"/>
+
+            <!-- Cargo -->
+            <TextBlock Text="Cargo:" Style="{StaticResource LabelStyle}"/>
+            <ComboBox x:Name="cmbCargo">
+                <ComboBoxItem Content="Gerente General"/>
+                <ComboBoxItem Content="Coach"/>
+                <ComboBoxItem Content="Personal Limpieza"/>
+                <ComboBoxItem Content="Personal Finanzas"/>
+                <ComboBoxItem Content="Personal Administrativo"/>
+            </ComboBox>
+
+            <!-- Sucursal -->
+            <TextBlock Text="Sucursal de Trabajo:" Style="{StaticResource LabelStyle}"/>
+            <ComboBox x:Name="cmbSucursal">
+                <ComboBoxItem Content="San Salvador Metro Centro"/>
+                <ComboBoxItem Content="Santa Tecla Las Ramblas"/>
+                <ComboBoxItem Content="La Constitución Mejicanos"/>
+            </ComboBox>
+
+            <!-- Botón de Guardar/Actualizar -->
+            <Button x:Name="BtnGuardar" 
+                    Content="GUARDAR" 
+                    Click="BtnGuardar_Click" 
+                    Style="{StaticResource PrimaryButtonStyle}"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

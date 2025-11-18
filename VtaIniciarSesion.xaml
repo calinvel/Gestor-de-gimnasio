@@ -1,0 +1,92 @@
+﻿<Window x:Class="KJC_ProFitManager.VtaIniciarSesion"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Iniciar Sesión" Height="500" Width="400"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <!-- FIX: Estilo LinkButtonStyle definido en Window.Resources -->
+    <Window.Resources>
+        <Style x:Key="LinkButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#007ACC"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Text="Acceso al Sistema" 
+                   Grid.Row="0" 
+                   FontSize="28" 
+                   FontWeight="Bold" 
+                   Foreground="#007ACC" 
+                   Margin="0,0,0,30" 
+                   HorizontalAlignment="Center"/>
+
+        <!-- Email Label -->
+        <TextBlock Text="Correo:" Grid.Row="1" Margin="0,5,0,0"/>
+        <TextBox x:Name="txtCorreo" Grid.Row="2" Padding="8" BorderBrush="#CCCCCC" BorderThickness="1" Margin="0,0,0,15"/>
+
+        <!-- Password Label -->
+        <TextBlock Text="Contraseña:" Grid.Row="3" Margin="0,5,0,0"/>
+        <PasswordBox x:Name="txtContrasena" Grid.Row="4" Padding="8" BorderBrush="#CCCCCC" BorderThickness="1" Margin="0,0,0,20"/>
+
+        <!-- Error Label -->
+        <TextBlock x:Name="lblError" Grid.Row="5" Foreground="Red" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+        <!-- Login Button -->
+        <Button x:Name="BtnIniciarSesion" 
+                Grid.Row="6" 
+                Content="INICIAR SESIÓN" 
+                Click="BtnIniciarSesion_Click" 
+                Background="#007ACC" 
+                Foreground="White" 
+                FontSize="16"
+                Padding="10"
+                Margin="0,0,0,15"/>
+
+        <!-- NEW: Register User Button -->
+        <Button x:Name="BtnRegistrarUsuario" 
+                Grid.Row="7" 
+                Content="REGISTRAR NUEVO USUARIO" 
+                Click="BtnRegistrarUsuario_Click" 
+                Background="#FF9900" 
+                Foreground="White" 
+                FontSize="14"
+                Padding="8"
+                Margin="0,0,0,15"/>
+
+        <!-- Back Button -->
+        <Button x:Name="btnRegresar" 
+                Grid.Row="8" 
+                Content="REGRESAR" 
+                Click="btnRegresar_Click" 
+                Style="{StaticResource LinkButtonStyle}" 
+                HorizontalAlignment="Center"
+                Margin="0,10,0,0"/>
+    </Grid>
+</Window>
